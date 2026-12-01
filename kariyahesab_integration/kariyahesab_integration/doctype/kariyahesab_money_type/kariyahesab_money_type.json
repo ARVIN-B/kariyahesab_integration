@@ -1,0 +1,31 @@
+{
+ "actions": [],
+ "autoname": "field:money_code",
+ "creation": "2026-06-30 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["money_code", "iso_code", "money_title"],
+ "fields": [
+  {"fieldname": "money_code", "fieldtype": "Data", "label": "Money Code", "reqd": 1,
+   "unique": 1, "in_list_view": 1, "in_standard_filter": 1},
+  {"fieldname": "iso_code", "fieldtype": "Data", "label": "ISO Code", "in_list_view": 1,
+   "in_standard_filter": 1},
+  {"fieldname": "money_title", "fieldtype": "Data", "label": "Money Title", "in_list_view": 1}
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-06-30 00:00:00.000000",
+ "module": "KariyaHesab Integration",
+ "name": "KariyaHesab Money Type",
+ "owner": "Administrator",
+ "permissions": [
+  {"read": 1, "role": "Accounts User"},
+  {"read": 1, "write": 1, "create": 1, "delete": 1, "role": "Accounts Manager"},
+  {"read": 1, "write": 1, "create": 1, "delete": 1, "role": "System Manager"}
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "money_title",
+ "track_changes": 0
+}

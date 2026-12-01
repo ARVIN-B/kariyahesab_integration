@@ -1,0 +1,267 @@
+{
+ "actions": [],
+ "creation": "2026-06-30 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "credentials_section",
+  "username",
+  "password",
+  "economic_code",
+  "column_break_creds",
+  "base_url",
+  "token_cache_section",
+  "cached_token",
+  "token_expiry",
+  "invoice_defaults_section",
+  "default_invoice_type",
+  "default_invoice_pattern",
+  "default_sale_type",
+  "column_break_defaults",
+  "default_unit_type_code",
+  "default_money_type",
+  "default_payment_method",
+  "auto_send_on_submit",
+  "inquire_after_send",
+  "scheduler_section",
+  "sync_cron",
+  "batch_size",
+  "column_break_sched",
+  "max_workers",
+  "last_sweep_time",
+  "client_section",
+  "max_retries",
+  "retry_backoff_base",
+  "column_break_client",
+  "request_timeout",
+  "max_backoff"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "credentials_section",
+   "fieldtype": "Section Break",
+   "label": "Credentials (Kisan / mizeOnline)",
+   "description": "Username & password issued by Kisan. Used to obtain a 10-minute bearer token from /identity/api/ServiceToken."
+  },
+  {
+   "fieldname": "username",
+   "fieldtype": "Data",
+   "label": "Username",
+   "reqd": 1
+  },
+  {
+   "fieldname": "password",
+   "fieldtype": "Password",
+   "label": "Password",
+   "reqd": 1
+  },
+  {
+   "fieldname": "economic_code",
+   "fieldtype": "Data",
+   "label": "Economic Code",
+   "description": "Optional (شناسه اقتصادی). Sent as EconomicCode in the token request when set."
+  },
+  {
+   "fieldname": "column_break_creds",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "https://mizeOnline.ir",
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "label": "Base URL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "token_cache_section",
+   "fieldtype": "Section Break",
+   "label": "Token Cache",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "cached_token",
+   "fieldtype": "Data",
+   "label": "Cached Bearer Token",
+   "read_only": 1,
+   "description": "Managed automatically (short-lived, ~10 min). Stored as Data so it round-trips via db.set_value across worker processes."
+  },
+  {
+   "fieldname": "token_expiry",
+   "fieldtype": "Datetime",
+   "label": "Token Expiry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "invoice_defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Invoice Defaults"
+  },
+  {
+   "default": "1",
+   "fieldname": "default_invoice_type",
+   "fieldtype": "Select",
+   "label": "Default Invoice Type",
+   "options": "1\n2",
+   "description": "1 = with buyer info, 2 = consumer (List 4)"
+  },
+  {
+   "default": "1",
+   "fieldname": "default_invoice_pattern",
+   "fieldtype": "Select",
+   "label": "Default Invoice Pattern",
+   "options": "1\n2\n3\n4\n5\n6\n7\n8\n9\n11\n13\n14",
+   "description": "Invoice pattern / الگو (List 5). 1 = Sale."
+  },
+  {
+   "default": "1",
+   "fieldname": "default_sale_type",
+   "fieldtype": "Select",
+   "label": "Default Sale Type",
+   "options": "1\n2\n3\n4",
+   "description": "1 = normal (List 8)"
+  },
+  {
+   "fieldname": "column_break_defaults",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1627",
+   "fieldname": "default_unit_type_code",
+   "fieldtype": "Int",
+   "label": "Default Unit Type Code",
+   "description": "Fallback unitType when an Item/UOM has none. 1627 = each (عدد)."
+  },
+  {
+   "default": "364",
+   "fieldname": "default_money_type",
+   "fieldtype": "Int",
+   "label": "Default Money Type",
+   "description": "Fallback currency code. 364 = Rial (IRR)."
+  },
+  {
+   "fieldname": "default_payment_method",
+   "fieldtype": "Select",
+   "label": "Default Payment Method",
+   "options": "\n1\n2\n3\n4\n5\n6\n7\n8",
+   "default": "5",
+   "description": "List 1: 1 cheque, 2 barter, 3 cash, 4 POS, 5 internet gateway, 6 card-to-card, 7 account transfer, 8 other. Used for the auto-built invoicePayments row."
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_send_on_submit",
+   "fieldtype": "Check",
+   "label": "Auto Send on Submit"
+  },
+  {
+   "default": "1",
+   "fieldname": "inquire_after_send",
+   "fieldtype": "Check",
+   "label": "Check Modian Status After Send",
+   "description": "Immediately query the invoice status once after a successful send."
+  },
+  {
+   "fieldname": "scheduler_section",
+   "fieldtype": "Section Break",
+   "label": "Scheduled Sync"
+  },
+  {
+   "default": "0 0 * * *",
+   "fieldname": "sync_cron",
+   "fieldtype": "Data",
+   "label": "Sync Schedule (cron)",
+   "description": "Standard 5-field cron. Default '0 0 * * *' = every day at midnight."
+  },
+  {
+   "default": "200",
+   "fieldname": "batch_size",
+   "fieldtype": "Int",
+   "label": "Batch Size"
+  },
+  {
+   "fieldname": "column_break_sched",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_workers",
+   "fieldtype": "Int",
+   "label": "Max Parallel Workers"
+  },
+  {
+   "fieldname": "last_sweep_time",
+   "fieldtype": "Datetime",
+   "label": "Last Sweep Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "client_section",
+   "fieldtype": "Section Break",
+   "label": "HTTP Client & Retry"
+  },
+  {
+   "default": "3",
+   "fieldname": "max_retries",
+   "fieldtype": "Int",
+   "label": "Max Retries"
+  },
+  {
+   "default": "2",
+   "fieldname": "retry_backoff_base",
+   "fieldtype": "Float",
+   "label": "Retry Backoff Base (s)"
+  },
+  {
+   "fieldname": "column_break_client",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "request_timeout",
+   "fieldtype": "Int",
+   "label": "Request Timeout (s)"
+  },
+  {
+   "default": "60",
+   "fieldname": "max_backoff",
+   "fieldtype": "Float",
+   "label": "Max Backoff (s)"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-08-15 08:30:00.000000",
+ "module": "KariyaHesab Integration",
+ "name": "KariyaHesab Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

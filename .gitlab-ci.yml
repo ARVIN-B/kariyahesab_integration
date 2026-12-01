@@ -1,0 +1,131 @@
+# =============================================================================
+# CI for KariyaHesab Integration (ERPNext 16 app)
+#
+#   stage 1  unit         — fast, pure-Python pytest suite (no bench needed)
+#   stage 2  integration  — spin up a real Frappe + ERPNext *version-16* bench,
+#                           install this app on a fresh site, migrate, run tests
+#
+# Requires a runner with the Docker executor (services: mariadb + redis).
+# =============================================================================
+
+stages:
+  - unit
+  - integration
+
+# -----------------------------------------------------------------------------
+# Stage 1 — Unit tests
+# The client/util/sync layer stubs `frappe`, so it runs standalone with pytest.
+# (~44 tests, a few seconds.)  Gates every push and merge request.
+# -----------------------------------------------------------------------------
+unit-tests:
+  stage: unit
+  image: python:3.12-slim
+  interruptible: true
+  before_script:
+    - pip install --no-cache-dir pytest jdatetime requests
+  script:
+    - python -m pytest kariyahesab_integration/tests -q --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    expire_in: 1 week
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+
+# -----------------------------------------------------------------------------
+# Stage 2 — ERPNext 16 integration
+# Builds a full bench from the version-16 branch, installs erpnext + this app
+# on a throwaway site, runs migrations and `bench run-tests`. This proves the
+# app actually installs and boots on ERPNext 16 (after_install hook + fixtures).
+#
+# NOTE: allow_failure is TRUE for now so the heavy job doesn't block the
+# pipeline while you tune runner size/timeouts on the first green run.
+# Once it passes reliably, set `allow_failure: false` to make it gate.
+# -----------------------------------------------------------------------------
+erpnext16-integration:
+  stage: integration
+  # Official bench image: runs as non-root user `frappe` (bench refuses to run
+  # as root), and ships bench + node/yarn + mariadb-client preinstalled, so no
+  # apt/node bootstrap is needed.
+  image: frappe/bench:latest
+  interruptible: true
+  allow_failure: true
+  # Building a full ERPNext v16 bench (pip + yarn asset build) is legitimately
+  # slow on a small runner; give it headroom now that the mariadb wait is bounded.
+  timeout: 3h
+  variables:
+    FRAPPE_BRANCH: "version-16"
+    DB_HOST: "mariadb"
+    DB_ROOT_PASSWORD: "root"
+    # The mariadb image only initializes when it receives one of its own
+    # password variables — job variables are inherited by service containers,
+    # so these two are what actually bring the service up.
+    MARIADB_ROOT_PASSWORD: "root"
+    MYSQL_ROOT_PASSWORD: "root"
+    # keep pip/yarn caches inside the project so GitLab can cache them
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  services:
+    - name: mariadb:10.6
+      alias: mariadb
+      command:
+        - "--character-set-server=utf8mb4"
+        - "--collation-server=utf8mb4_unicode_ci"
+        - "--skip-character-set-client-handshake"
+    - name: redis:7-alpine
+      alias: redis-cache
+    - name: redis:7-alpine
+      alias: redis-queue
+  cache:
+    key: bench-v16
+    paths:
+      - .cache/pip
+  before_script:
+    # The runner helper clones the repo as root, but this job runs as `frappe`;
+    # without this, `bench get-app $CI_PROJECT_DIR` dies with "dubious ownership".
+    - git config --global --add safe.directory '*'
+    # wait for the MariaDB service to accept connections — bounded, so a dead
+    # service fails the job in ~2 minutes instead of eating the job timeout
+    - |
+      for i in $(seq 1 60); do
+        if mysqladmin ping -h "$DB_HOST" -uroot -p"$DB_ROOT_PASSWORD" --silent 2>/dev/null; then
+          echo "mariadb is up (after ${i} attempts)"; break
+        fi
+        echo "waiting for mariadb... (attempt ${i}/60)"; sleep 2
+        if [ "$i" = "60" ]; then
+          echo "ERROR: mariadb service never became reachable."
+          echo "Check that the service container started (set CI_DEBUG_SERVICES=true to see its logs)."
+          exit 1
+        fi
+      done
+  script:
+    # --- build the bench on version-16 ------------------------------------
+    - bench init --skip-redis-config-generation --frappe-branch "$FRAPPE_BRANCH" --python "$(which python3)" frappe-bench
+    - cd frappe-bench
+    - bench set-config -g db_host "$DB_HOST"
+    - bench set-config -g redis_cache "redis://redis-cache:6379"
+    - bench set-config -g redis_queue "redis://redis-queue:6379"
+    - bench set-config -g redis_socketio "redis://redis-queue:6379"
+    # --- pull erpnext v16 and this app ------------------------------------
+    - bench get-app --branch "$FRAPPE_BRANCH" erpnext https://github.com/frappe/erpnext
+    - bench get-app kariyahesab_integration "$CI_PROJECT_DIR"
+    # --- fresh site + install both apps -----------------------------------
+    - >
+      bench new-site test_site
+      --mariadb-user-host-login-scope=%
+      --db-host "$DB_HOST"
+      --mariadb-root-password "$DB_ROOT_PASSWORD"
+      --admin-password admin
+      --install-app erpnext
+      --install-app kariyahesab_integration
+    - bench --site test_site migrate
+    # --- run the app's tests inside the real bench ------------------------
+    # frappe's test discovery imports the test modules, which import pytest.
+    - bench pip install pytest
+    - bench --site test_site set-config allow_tests true
+    - bench --site test_site run-tests --app kariyahesab_integration
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'

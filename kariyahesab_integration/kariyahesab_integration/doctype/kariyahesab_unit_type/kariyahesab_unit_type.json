@@ -1,0 +1,30 @@
+{
+ "actions": [],
+ "autoname": "field:unit_code",
+ "creation": "2026-06-30 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["unit_code", "unit_title"],
+ "fields": [
+  {"fieldname": "unit_code", "fieldtype": "Data", "label": "Unit Code", "reqd": 1,
+   "unique": 1, "in_list_view": 1, "in_standard_filter": 1},
+  {"fieldname": "unit_title", "fieldtype": "Data", "label": "Unit Title", "reqd": 1,
+   "in_list_view": 1, "in_standard_filter": 1}
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-06-30 00:00:00.000000",
+ "module": "KariyaHesab Integration",
+ "name": "KariyaHesab Unit Type",
+ "owner": "Administrator",
+ "permissions": [
+  {"read": 1, "role": "Accounts User"},
+  {"read": 1, "write": 1, "create": 1, "delete": 1, "role": "Accounts Manager"},
+  {"read": 1, "write": 1, "create": 1, "delete": 1, "role": "System Manager"}
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "unit_title",
+ "track_changes": 0
+}

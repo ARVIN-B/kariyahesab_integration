@@ -1,0 +1,18 @@
+{
+ "creation": "2026-06-30 00:00:00.000000",
+ "doctype": "Number Card",
+ "document_type": "Sales Invoice",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Sales Invoice\",\"kariya_sync_status\",\"=\",\"Failed\",false]]",
+ "function": "Count",
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "KSN — Failed",
+ "module": "KariyaHesab Integration",
+ "name": "KSN Failed",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily",
+ "type": "Document Type",
+ "color": "#E24C4C"
+}

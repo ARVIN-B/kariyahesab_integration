@@ -1,0 +1,141 @@
+{
+ "charts": [],
+ "number_cards": [
+  {"label": "KSN — Sent Today", "number_card_name": "KSN Sent Today"},
+  {"label": "KSN — In Karpoosheh", "number_card_name": "KSN In Karpoosheh"},
+  {"label": "KSN — Pending", "number_card_name": "KSN Pending"},
+  {"label": "KSN — Failed", "number_card_name": "KSN Failed"},
+  {"label": "KSN — Needs Review", "number_card_name": "KSN Needs Review"}
+ ],
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"KariyaHesab Integration\",\"level\":4,\"col\":12}},{\"type\":\"number_card\",\"data\":{\"number_card_name\":\"KSN Sent Today\",\"col\":3}},{\"type\":\"number_card\",\"data\":{\"number_card_name\":\"KSN In Karpoosheh\",\"col\":3}},{\"type\":\"number_card\",\"data\":{\"number_card_name\":\"KSN Pending\",\"col\":3}},{\"type\":\"number_card\",\"data\":{\"number_card_name\":\"KSN Failed\",\"col\":3}},{\"type\":\"number_card\",\"data\":{\"number_card_name\":\"KSN Needs Review\",\"col\":3}},{\"type\":\"card\",\"data\":{\"card_name\":\"Configuration\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Logs\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reference Data\",\"col\":4}}]",
+ "creation": "2026-06-30 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "accounting",
+ "is_hidden": 0,
+ "label": "KariyaHesab",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Configuration",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "KariyaHesab Settings",
+   "link_to": "KariyaHesab Settings",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sent Invoices",
+   "link_to": "KariyaHesab Sent Invoices",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Unsent / Failed Invoices",
+   "link_to": "KariyaHesab Unsent Invoices",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Reconciliation",
+   "link_to": "KariyaHesab Reconciliation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Logs",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sync Log",
+   "link_to": "KariyaHesab Sync Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reference Data",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Unit Types",
+   "link_to": "KariyaHesab Unit Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Money Types",
+   "link_to": "KariyaHesab Money Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cities",
+   "link_to": "KariyaHesab City",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-06-30 00:00:00.000000",
+ "module": "KariyaHesab Integration",
+ "name": "KariyaHesab",
+ "owner": "Administrator",
+ "public": 1,
+ "roles": [],
+ "sequence_id": 100.0,
+ "shortcuts": [
+  {
+   "label": "KariyaHesab Settings",
+   "link_to": "KariyaHesab Settings",
+   "type": "DocType"
+  },
+  {
+   "label": "Unsent / Failed Invoices",
+   "link_to": "KariyaHesab Unsent Invoices",
+   "type": "Report"
+  }
+ ],
+ "title": "KariyaHesab"
+}

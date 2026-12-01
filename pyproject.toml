@@ -1,0 +1,20 @@
+[project]
+name = "kariyahesab_integration"
+authors = [
+    { name = "Milanpars", email = "aydineren1986@gmail.com" },
+]
+description = "Native ERPNext 16 Accounting extension that syncs Sales Invoices to the KariyaHesab API (register / void / correction / return)."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # Jalali (Shamsi) date conversion. jdatetime is pure-python and widely used in Frappe-IR stacks.
+    "jdatetime>=4.1.0",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "kariyahesab_integration"
